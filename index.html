@@ -423,17 +423,18 @@
             { title: "Bahasa Jepang", sesi: "Sesi IV (12.30 - 14.00)", kelas: "Kelas XI", link: "https://forms.gle/6Nb4d8J4ap9UWGwm8" }
         ],
         "2026-12-02": [
-            { title: "Informatika", sesi: "Sesi I (07.15 - 09.00)", kelas: "Kelas X", link: "https://forms.gle/hN8H4gN8SGJk2YWb9" },
-            { title: "KKA / Penjasorkes", sesi: "Sesi II (09.15 - 11.00)", kelas: "Kelas X", link: "https://forms.gle/5DbSZaAXPNS68gxE7" },
-            { title: "Penjasorkes", sesi: "Sesi III (11.15 - 12.45)", kelas: "Kelas XI", link: "https://forms.gle/632xyTxqfveQUPFf6" },
-            
-            { title: "Konsentrasi Kejuruan - DKV", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/72gkrVJbdPbiV4MU9" },
-            { title: "Konsentrasi Kejuruan - Animasi", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/K6x73e7PcxD8jhZu6" },
-            { title: "Konsentrasi Kejuruan - Logam", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/S1zkKEuyESG2o4Cd8" },
-            { title: "Konsentrasi Kejuruan - Keramik", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/DKKQd7koBj8q5N7g6" },
-            { title: "Konsentrasi Kejuruan - Kulit", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/32Dxic4KEkLRd43A6" },
-            { title: "Konsentrasi Kejuruan - Tekstil", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/gjwxMsSy4F6XpXQb8" },
-            { title: "Konsentrasi Kejuruan - Kayu", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/JUsqfdtC797NpTpH9" }
+            { title: "Informatika", sesi: "Sesi I (07.15 - 09.00)", kelas: "Kelas X", link: "https://forms.gle/txYicagAFD41udgv9" },
+            { title: "KKA", sesi: "Sesi II (09.15 - 11.00)", kelas: "Kelas X", link: "https://forms.gle/MyVd7oiRH82yVSTp8" },
+            { title: "Penjasorkes", sesi: "Sesi III (11.15 - 12.45)", kelas: "Kelas XI", link: "https://forms.gle/Wsy8Q4jUsox2eeUy6" },
+
+            { title: "Penjasorkes", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/k2ZrkW86bwdeyEWF7" },
+            { title: "Konsentrasi Kejuruan - DKV", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/k2ZrkW86bwdeyEWF7" },
+            { title: "Konsentrasi Kejuruan - Animasi", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/sEmELHuDQoUst4cq6" },
+            { title: "Konsentrasi Kejuruan - Logam", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/Ykv8vKR4JTTJQv5q6" },
+            { title: "Konsentrasi Kejuruan - Keramik", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/ii9Hzv3fQDBfXqbW7" },
+            { title: "Konsentrasi Kejuruan - Kulit", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/6V86th2fxcUpRPRE9" },
+            { title: "Konsentrasi Kejuruan - Tekstil", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/SXn1jtYTH12ta4Cx5" },
+            { title: "Konsentrasi Kejuruan - Kayu", sesi: "Sesi IV (13.00 - 14.30)", kelas: "Kelas XI", link: "https://forms.gle/b42up6HjUqSarK9N9" }
         ]
     };
 
@@ -546,8 +547,8 @@
         // Pengaturan waktu aktif:
         // Sesi 1 & 2 Aktif: Pukul 07.30 s.d. 10.45 WIB (Kelas X tampil, Kelas XI belum)
         // Sesi 3 & 4 Aktif: Pukul 11.00 s.d. 14.15 WIB (Kelas X otomatis tertutup, Kelas XI tampil)
-        const isSesi12Active = currentTimeVal >= (7 * 60 + 30) && currentTimeVal <= (10 * 60 + 45);
-        const isSesi34Active = currentTimeVal >= (11 * 60) && currentTimeVal <= (14 * 60 + 15);
+        const isSesi12Active = currentTimeVal >= (7 * 60 + 15) && currentTimeVal <= (11 * 60);
+        const isSesi34Active = currentTimeVal >= (11 * 60 + 15) && currentTimeVal <= (14 * 60 + 30);
 
         const mapelX = [];
         const mapelXI = [];
