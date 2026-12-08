@@ -44,35 +44,6 @@
             width: 100%;
         }
 
-        /* Khusus halaman login agar tetap rapi berukuran sedang di desktop */
-        #loginSection {
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .school-logo {
-            width: 85px;
-            height: auto;
-            margin-bottom: 12px;
-            display: inline-block;
-        }
-
-        .header h2 { color: #0d47a1; font-size: 18px; margin-bottom: 4px; }
-        .header p { color: #64748b; font-size: 13px; margin-bottom: 20px; }
-
-        .form-group { margin-bottom: 15px; text-align: left; }
-        label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 6px; }
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 15px;
-            text-align: center;
-            background-color: #fff;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
         input:focus, select:focus { outline: none; border-color: #0d47a1; }
 
         .btn {
@@ -88,19 +59,8 @@
             transition: background 0.2s;
         }
         .btn:hover { background: #1565c0; }
-        .btn-danger { background: #ef4444; padding: 7px 14px; font-size: 12px; width: auto; }
-        .btn-danger:hover { background: #dc2626; }
 
-        .error-msg { color: #dc2626; font-size: 12px; margin-top: 10px; display: none; }
-
-        .footer-info {
-            font-size: 11px;
-            color: #94a3b8;
-            margin-top: 20px;
-            line-height: 1.4;
-        }
-
-        #menuSection, #gformSection { display: none; }
+        #gformSection { display: none; }
 
         .menu-header {
             background: #0d47a1;
@@ -407,29 +367,6 @@
 <div class="wrapper">
     <div class="container">
 
-        <!-- HALAMAN UTAMA / LOGIN SISWA -->
-        <div id="loginSection" class="card">
-            <div class="header">
-                <img src="images.jpg" alt="Logo SMKN 5 Yogyakarta" class="school-logo">
-                <h2>ASAS SMKN 5 Yogyakarta 2026/2027</h2>
-                <p>Asesmen Sumatif Akhir Semester (Susulan) - Masukkan Token Ujian</p>
-            </div>
-            
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="tokenInput">TOKEN UJIAN</label>
-                    <input type="text" id="tokenInput" placeholder="Contoh: K5-8392" maxlength="10" required autocomplete="off">
-                </div>
-                <button type="submit" class="btn">Masuk Portal ASAS</button>
-                <div id="loginError" class="error-msg">Token salah atau sudah kadaluwarsa!</div>
-            </form>
-
-            <div class="footer-info">
-                Dilarang keras berpindah aplikasi selama ujian.<br>
-                © SMKN 5 Yogyakarta
-            </div>
-        </div>
-
         <!-- HALAMAN MENU MATA PELAJARAN -->
         <div id="menuSection" class="card">
             <div class="menu-header">
@@ -437,7 +374,6 @@
                     <h1 style="font-size:15px;">ASAS SMKN 5 Yogyakarta 2026/2027 (Susulan)</h1>
                     <p style="font-size: 11px; color: #93c5fd;" id="subHeaderInfo">Jadwal Ujian Susulan - Semua Hari</p>
                 </div>
-                <button onclick="logout()" class="btn btn-danger">Keluar</button>
             </div>
 
             <!-- MENU PULLDOWN JADWAL SUSULAN -->
@@ -481,8 +417,7 @@
 <div id="gformSection">
     <div class="gform-bar">
         <span style="color: #ffffff; font-size: 13px; font-weight: 600;">ASAS SMKN 5 Yogyakarta 2026/2027</span>
-        <!-- Tombol keluar langsung mengarahkan kembali ke halaman login -->
-        <button onclick="logout()" class="btn-back-portal">&larr; Selesai / Kembali ke Login</button>
+        <button onclick="kembaliKeMenu()" class="btn-back-portal">&larr; Selesai / Kembali ke Daftar Mapel</button>
     </div>
     <iframe id="gformIframe" class="gform-iframe" src="about:blank"></iframe>
 </div>
@@ -497,8 +432,6 @@
 </div>
 
 <script>
-    const SECRET_KEY = 5791;
-
     // DATA JADWAL ASAS TAHUN PELAJARAN 2026/2027
     const jadwalUjian = {
         "2026-11-24": [
@@ -602,13 +535,12 @@
     // Deteksi Berpindah Tab / Keluar Layar dengan Peringatan Bertahap Berkedip
     document.addEventListener("visibilitychange", async function() {
         const gformDisplay = document.getElementById('gformSection').style.display;
-        const menuDisplay = document.getElementById('menuSection').style.display;
 
-        if (document.visibilityState === 'visible' && (gformDisplay === 'flex' || menuDisplay === 'block')) {
+        if (document.visibilityState === 'visible' && gformDisplay === 'flex') {
             await requestWakeLock();
         }
 
-        if (document.hidden && (gformDisplay === 'flex' || menuDisplay === 'block')) {
+        if (document.hidden && gformDisplay === 'flex') {
             jumlahKabur++;
             
             if (jumlahKabur >= batasKabur) {
@@ -626,7 +558,7 @@
     function tutupPeringatan() {
         document.getElementById('warningOverlay').style.display = 'none';
         if (jumlahKabur >= batasKabur) {
-            logout();
+            kembaliKeMenu();
         }
     }
 
@@ -640,20 +572,6 @@
             e.preventDefault();
         }
     });
-
-    function generate15MinToken() {
-        const now = new Date();
-        const tanggal = now.getDate();
-        const bulan = now.getMonth() + 1;
-        const jam = now.getHours();
-        const blok15Menit = Math.floor(now.getMinutes() / 15);
-        
-        let seed = (tanggal * 73) + (bulan * 31) + (jam * 13) + (blok15Menit * 7) + SECRET_KEY;
-        let lcgVal = (seed * 1664525 + 1013904223) % 4294967296;
-        const hashCode = Math.abs(lcgVal) % 10000;
-        
-        return "K5-" + String(hashCode).padStart(4, '0');
-    }
 
     function formatTanggalIndonesia(dateStr) {
         const [yyyy, mm, dd] = dateStr.split('-').map(Number);
@@ -758,7 +676,6 @@
 
             const labelHari = formatTanggalIndonesia(dateStr);
             const totalMapel = mapelX.length + mapelXI.length;
-            // Buka otomatis jika hanya 1 hari yang dipilih atau hari pertama saat tampil semua
             const isOpenAttr = (selectedHari !== 'ALL' || index === 0) ? 'open' : '';
 
             htmlContent += `<details class="day-details" ${isOpenAttr}>`;
@@ -809,50 +726,28 @@
         container.innerHTML = htmlContent;
     }
 
-    function switchTab(target) {
-        document.getElementById('loginSection').style.display = 'none';
-        document.getElementById('menuSection').style.display = 'none';
-        document.getElementById('gformSection').style.display = 'none';
-
-        if (target === 'login') {
-            document.getElementById('loginSection').style.display = 'block';
-            releaseWakeLock();
-        } else if (target === 'menu') {
-            initFilterPulldown();
-            updateMapelPulldown();
-            renderMenuSchedule();
-            document.getElementById('menuSection').style.display = 'block';
-        }
-    }
-
     function bukaGForm(urlForm) {
+        jumlahKabur = 0;
         document.getElementById('gformIframe').src = urlForm;
         document.getElementById('gformSection').style.display = 'flex';
         requestWakeLock();
     }
 
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const inputVal = document.getElementById('tokenInput').value.trim().toUpperCase();
-        const validToken = generate15MinToken();
-
-        if (inputVal === validToken) {
-            document.getElementById('loginError').style.display = 'none';
-            requestWakeLock();
-            switchTab('menu');
-        } else {
-            document.getElementById('loginError').style.display = 'block';
-        }
-    });
-
-    function logout() {
+    function kembaliKeMenu() {
         document.getElementById('gformIframe').src = 'about:blank';
         document.getElementById('gformSection').style.display = 'none';
         document.getElementById('warningOverlay').style.display = 'none';
-        document.getElementById('tokenInput').value = '';
         jumlahKabur = 0;
-        switchTab('login');
+        releaseWakeLock();
+        document.getElementById('menuSection').style.display = 'block';
     }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        initFilterPulldown();
+        updateMapelPulldown();
+        renderMenuSchedule();
+        document.getElementById('menuSection').style.display = 'block';
+    });
 </script>
 
 </body>
